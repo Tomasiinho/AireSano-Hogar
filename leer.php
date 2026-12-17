@@ -10,5 +10,11 @@ $res = $conn->query(
      ORDER BY m.fecha_hora DESC
      LIMIT 50"
 );
+
+if (!$res) {
+    http_response_code(500);
+    die(json_encode(["ok" => false, "error" => $conn->error]));
+}
+
 echo json_encode($res->fetch_all(MYSQLI_ASSOC));
 ?>
